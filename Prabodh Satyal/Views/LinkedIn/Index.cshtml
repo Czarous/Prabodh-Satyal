@@ -1,0 +1,146 @@
+﻿@* For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860 *@
+@{
+    ViewData["Title"] = "LinkedIn Posts";
+    Layout = "~/Views/Shared/_Layout - 1.cshtml"; // Corrected layout path
+}
+
+@model List<Prabodh_Satyal.Data.LinkedInPost>
+
+@if (Model == null)
+{
+    <div class="container mt-5">
+        <div class="alert alert-danger" role="alert">
+            Error: No data available.
+        </div>
+    </div>
+}
+else
+{
+    <div class="container mt-5">
+        <h2 class="mb-4">All LinkedIn Posts</h2>
+
+        <div id="posts-container">
+            @if (Model.Any())
+            {
+                <div class="row" id="posts-row">
+                    @foreach (var post in Model)
+                    {
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                     <div class="mb-3 d-flex align-items-center">
+                                        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png"
+                                             alt="LinkedIn" width="24" height="24" class="me-2" />
+                                        <span class="fw-semibold">LinkedIn</span>
+                                    </div>
+                                    <div class="ratio ratio-1x1">
+                                        <iframe src="@post.PostUrl"
+                                                    width="380" height="700"
+                                                    frameborder="0"
+                                                    loading="lazy"
+                                                    scrolling="no"
+                                                    sandbox="allow-same-origin allow-popups"
+                                                    allowfullscreen
+                                                    aria-label="LinkedIn post from @post.PostedOn.ToString("d MMMM yyyy")"
+                                                    onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+                                            </iframe>
+                                    </div>
+                                    <p class="mt-2 text-muted">Posted on: @post.PostedOn.ToString("g")</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No LinkedIn posts available.</p>
+            }
+        </div>
+
+        <div id="loading" class="text-center d-none" aria-live="polite">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading more posts...</span>
+            </div>
+        </div>
+
+        <div id="error" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
+
+        @if (Model.Any())
+        {
+            <button id="loadMore" class="btn btn-secondary mt-3" 
+                    data-page="2" 
+                    data-page-size="9" 
+                    aria-label="Load more LinkedIn posts">
+                Load More
+            </button>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script>
+        // Global error handler for iframe errors
+        window.addEventListener('error', (event) => {
+            if (event.target instanceof HTMLIFrameElement) {
+                const message = event.message.includes('getInstalledRelatedApps') 
+                    ? 'LinkedIn embed attempted to use getInstalledRelatedApps in iframe'
+                    : `Iframe error: ${event.message}`;
+                console.warn(message, event.filename);
+                // Optionally log to a service (e.g., Sentry)
+                // Sentry.captureMessage(`${message} at ${event.filename}`);
+            }
+        });
+
+        (function () {
+            const loadMoreButton = document.getElementById('loadMore');
+            if (!loadMoreButton) {
+                return; // Silently exit
+            }
+
+            loadMoreButton.addEventListener('click', async () => {
+                const page = parseInt(loadMoreButton.dataset.page);
+                const pageSize = parseInt(loadMoreButton.dataset.pageSize);
+                const postsContainer = document.getElementById('posts-row') || document.getElementById('posts-container');
+                const loading = document.getElementById('loading');
+                const error = document.getElementById('error');
+
+                const url = `/LinkedIn/_LinkedInPosts?page=${page}&pageSize=${pageSize}`;
+
+                try {
+                    loading.classList.remove('d-none');
+                    error.classList.add('d-none');
+                    loadMoreButton.disabled = true;
+                    loadMoreButton.setAttribute('aria-busy', 'true');
+
+                    const response = await fetch(url, {
+                        method: 'GET',
+                        headers: { 'Accept': 'text/html' }
+                    });
+
+                    if (!response.ok) {
+                        const errorMessage = response.status === 404 ? 'No more posts found' :
+                                            response.status === 500 ? 'Server error occurred' :
+                                            `Failed to load posts: ${response.statusText}`;
+                        throw new Error(errorMessage);
+                    }
+
+                    const html = await response.text();
+                    if (html.trim() === '') {
+                        loadMoreButton.remove(); // No more posts
+                    } else {
+                        postsContainer.insertAdjacentHTML('beforeend', html);
+                        loadMoreButton.dataset.page = page + 1;
+                    }
+                } catch (err) {
+                    error.textContent = `Error: ${err.message}`;
+                    error.classList.remove('d-none');
+                } finally {
+                    loading.classList.add('d-none');
+                    loadMoreButton.disabled = false;
+                    loadMoreButton.setAttribute('aria-busy', 'false');
+                }
+            });
+        })();
+    </script>
+}

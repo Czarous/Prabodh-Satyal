@@ -1,0 +1,149 @@
+﻿@model Prabodh_Satyal.Data.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "_Layout1";
+}
+
+
+<div class="container mt-5">
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["Error"]
+        </div>
+    }
+
+    <!-- Admin Users -->
+    <h3 class="mt-5">Admin Users</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Username</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var admin in Model.AdminUsers)
+            {
+                <tr>
+                    <td>@admin.Username</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <nav aria-label="Admin navigation">
+        <ul class="pagination">
+            <li class="page-item @(ViewBag.AdminPage == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Dashboard" asp-route-adminPage="@(ViewBag.AdminPage - 1)" asp-route-facebookPage="@ViewBag.FacebookPage" asp-route-linkedinPage="@ViewBag.LinkedInPage" asp-route-pageSize="@ViewBag.PageSize">Previous</a>
+            </li>
+            @for (int i = 1; i <= ViewBag.TotalAdminPages; i++)
+            {
+                <li class="page-item @(i == ViewBag.AdminPage ? "active" : "")">
+                    <a class="page-link" asp-action="Dashboard" asp-route-adminPage="@i" asp-route-facebookPage="@ViewBag.FacebookPage" asp-route-linkedinPage="@ViewBag.LinkedInPage" asp-route-pageSize="@ViewBag.PageSize">@i</a>
+                </li>
+            }
+            <li class="page-item @(ViewBag.AdminPage == ViewBag.TotalAdminPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Dashboard" asp-route-adminPage="@(ViewBag.AdminPage + 1)" asp-route-facebookPage="@ViewBag.FacebookPage" asp-route-linkedinPage="@ViewBag.LinkedInPage" asp-route-pageSize="@ViewBag.PageSize">Next</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Facebook Posts -->
+    <h3 class="mt-5">Facebook Posts</h3>
+    <a asp-action="CreateFacebook" class="btn btn-primary mb-3">Create New Facebook Post</a>
+    
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Post URL</th>
+                    <th>Posted On</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var post in Model.FacebookPosts)
+                {
+                    <tr>
+                        <td class="text-truncate" style="max-width: 200px;">
+                            <a href="@post.PostUrl" target="_blank">@post.PostUrl</a>
+                        </td>
+                        <td>@post.PostedOn.ToString("g")</td>
+                        <td>
+                            <a asp-action="EditFacebook" asp-route-id="@post.Id" class="btn btn-sm btn-warning">Edit</a>
+                            <a asp-action="DeleteFacebook" asp-route-id="@post.Id" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <nav aria-label="Facebook navigation">
+        <ul class="pagination">
+            <li class="page-item @(ViewBag.FacebookPage == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Dashboard" asp-route-facebookPage="@(ViewBag.FacebookPage - 1)" asp-route-adminPage="@ViewBag.AdminPage" asp-route-linkedinPage="@ViewBag.LinkedInPage" asp-route-pageSize="@ViewBag.PageSize">Previous</a>
+            </li>
+            @for (int i = 1; i <= ViewBag.TotalFacebookPages; i++)
+            {
+                <li class="page-item @(i == ViewBag.FacebookPage ? "active" : "")">
+                    <a class="page-link" asp-action="Dashboard" asp-route-facebookPage="@i" asp-route-adminPage="@ViewBag.AdminPage" asp-route-linkedinPage="@ViewBag.LinkedInPage" asp-route-pageSize="@ViewBag.PageSize">@i</a>
+                </li>
+            }
+            <li class="page-item @(ViewBag.FacebookPage == ViewBag.TotalFacebookPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Dashboard" asp-route-facebookPage="@(ViewBag.FacebookPage + 1)" asp-route-adminPage="@ViewBag.AdminPage" asp-route-linkedinPage="@ViewBag.LinkedInPage" asp-route-pageSize="@ViewBag.PageSize">Next</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- LinkedIn Posts -->
+    <h3 class="mt-5">LinkedIn Posts</h3>
+    <a asp-action="CreateLinkedIn" class="btn btn-primary mb-3">Create New LinkedIn Post</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Post URL</th>
+                <th>Posted On</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var post in Model.LinkedInPosts)
+            {
+                <tr>
+                    <td><a href="@post.PostUrl" target="_blank">@post.PostUrl</a></td>
+                    <td>@post.PostedOn.ToString("g")</td>
+                    <td>
+                        <a asp-action="EditLinkedIn" asp-route-id="@post.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-action="DeleteLinkedIn" asp-route-id="@post.Id" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <nav aria-label="LinkedIn navigation">
+        <ul class="pagination">
+            <li class="page-item @(ViewBag.LinkedInPage == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Dashboard" asp-route-linkedinPage="@(ViewBag.LinkedInPage - 1)" asp-route-adminPage="@ViewBag.AdminPage" asp-route-facebookPage="@ViewBag.FacebookPage" asp-route-pageSize="@ViewBag.PageSize">Previous</a>
+            </li>
+            @for (int i = 1; i <= ViewBag.TotalLinkedInPages; i++)
+            {
+                <li class="page-item @(i == ViewBag.LinkedInPage ? "active" : "")">
+                    <a class="page-link" asp-action="Dashboard" asp-route-linkedinPage="@i" asp-route-adminPage="@ViewBag.AdminPage" asp-route-facebookPage="@ViewBag.FacebookPage" asp-route-pageSize="@ViewBag.PageSize">@i</a>
+                </li>
+            }
+            <li class="page-item @(ViewBag.LinkedInPage == ViewBag.TotalLinkedInPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Dashboard" asp-route-linkedinPage="@(ViewBag.LinkedInPage + 1)" asp-route-adminPage="@ViewBag.AdminPage" asp-route-facebookPage="@ViewBag.FacebookPage" asp-route-pageSize="@ViewBag.PageSize">Next</a>
+            </li>
+        </ul>
+    </nav>
+</div>

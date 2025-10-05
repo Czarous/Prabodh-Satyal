@@ -1,0 +1,41 @@
+﻿@model Prabodh_Satyal.Data.LinkedInPost
+
+@{
+    ViewData["Title"] = "Create LinkedIn Post";
+    Layout = "_Layout1";
+}
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Create LinkedIn Post</h2>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["Error"]
+        </div>
+    }
+
+    <form asp-action="CreateLinkedIn" method="post" class="needs-validation" novalidate>
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="PostUrl" class="form-label"></label>
+            <input asp-for="PostUrl" class="form-control" type="url" required />
+            <span asp-validation-for="PostUrl" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PostedOn" class="form-label"></label>
+            <input asp-for="PostedOn" class="form-control" type="datetime-local" required />
+            <span asp-validation-for="PostedOn" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Create</button>
+        <a asp-action="Dashboard" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

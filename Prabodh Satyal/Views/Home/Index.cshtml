@@ -1,0 +1,715 @@
+﻿@model Prabodh_Satyal.Data.DashboardViewModel
+@{
+    ViewData["Title"] = "Prabodh Satyal - Home";
+}
+
+<!-- Intro Section -->
+<section class="site-section section-hello" id="intro">
+    <div class="container">
+        <h2>HELLO & WELCOME</h2>
+        <p class="section-subtitle"><span>DISCOVER MY UNIVERSE</span></p>
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="main-service text-right">
+                    <div class="rectangle">
+                        <i class="bi bi-book-fill" aria-hidden="true"></i>
+                    </div>
+                    <h3>Education & Support</h3>
+                    <p style="text-align: justify">Unlock potential with expertly crafted resources, training, and guidance designed to uplift individuals and communities.</p>
+                </div>
+                <div class="main-service text-right">
+                    <div class="rectangle">
+                        <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+                    </div>
+                    <h3>Promote EO Quality</h3>
+                    <p style="text-align: justify">Ensure purity and excellence through rigorous assessment, offering reliability, superior standards, and trusted insights.</p>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="big-rectangle">
+                    <img src="/img/Logo-transparent.png" alt="Prabodh's Logo" class="img-responsive">
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="main-service text-left">
+                    <div class="rectangle">
+                        <i class="bi bi-people-fill" aria-hidden="true"></i>
+                    </div>
+                    <h3>Awareness & Connection</h3>
+                    <p style="text-align: justify">Fuse expert advice with powerful networks to guide businesses through challenges and unlock bold opportunities.</p>
+                </div>
+                <div class="main-service text-left">
+                    <div class="rectangle">
+                        <i class="bi bi-cpu-fill" aria-hidden="true"></i>
+                    </div>
+                    <h3>Database & AI</h3>
+                    <p style="text-align: justify">Harness cutting-edge data systems and AI to fuel automation, uncover insights, and shape smarter decisions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quote Section -->
+<section class="section-background section-quote background-overlay text-center">
+    <div class="container">
+        <p>“Pure. Potent. Proven. <span>– Unleashing the Essence of Wellness through Expert Mastery, Deep Insight,</span> & Bold Innovation in Essential Oils.”</p>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="site-section section-skills">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6">
+                <h2>Introduction Video</h2>
+                <div style="padding:55.59% 0 0 0;position:relative;">
+                    <iframe src="https://player.vimeo.com/video/1069086292?h=7f92a6cba9&badge=0&autopause=0&player_id=0&app_id=58479" 
+                            frameborder="0" 
+                            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" 
+                            style="position:absolute;top:0;left:0;width:100%;height:100%;" 
+                            title="See market"></iframe>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <h2>SKILLS I GOT</h2>
+                <div class="progress-group">
+                    <p>Adulteration Detection</p>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" data-transitiongoal="88"></div>
+                    </div>
+                </div>
+                <div class="progress-group">
+                    <p>Training and Awareness</p>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" data-transitiongoal="74"></div>
+                    </div>
+                </div>
+                <div class="progress-group">
+                    <p>Database Development</p>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" data-transitiongoal="67"></div>
+                    </div>
+                </div>
+                <div class="progress-group">
+                    <p>Essential Oil Library</p>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" data-transitiongoal="88"></div>
+                    </div>
+                </div>
+                <div class="progress-group">
+                    <p>Satellite Lab</p>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" data-transitiongoal="40"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Social Media Posts Section -->
+<div class="container">
+    <!-- Facebook Posts -->
+    <section>
+        <h3 class="text-dark">Recent Facebook Posts</h3>
+        <div id="facebook-posts-container">
+            @if (Model.FacebookPosts?.Any() == true)
+            {
+                <div class="row justify-content-center" id="facebook-posts-row">
+                    @foreach (var post in Model.FacebookPosts)
+                    {
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="ratio ratio-1x1">
+                                        <iframe src="@post.PostUrl"
+                                                width="380" height="450"
+                                                frameborder="0"
+                                                loading="lazy"
+                                                scrolling="no"
+                                                allowfullscreen
+                                                scrolling="no"
+                                                style="border:none; overflow:hidden"
+                                                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                                                aria-label="Facebook post from @post.PostedOn.ToString("d MMMM yyyy")">
+                                        </iframe>
+                                    </div>
+                                    <p class="mt-2 text-muted">Posted on: @post.PostedOn.ToString("g")</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No Facebook posts available.</p>
+            }
+        </div>
+        <div class="text-center mt-4">
+            <button class="btn btn-outline-primary" id="see-more-button" onclick="window.location.assign('/Facebook/Index');">
+                See More Facebook Posts
+            </button>
+        </div>
+
+    </section>
+
+    <!-- LinkedIn Posts -->
+    <section class="mt-5">
+        <h3 class="text-dark text-center">Recent LinkedIn Posts</h3>
+        <div id="linkedin-posts-container">
+            @if (Model.LinkedInPosts?.Any() == true)
+            {
+                <div class="row justify-content-center" id="linkedin-posts-row">
+                    @foreach (var post in Model.LinkedInPosts)
+                    {
+                        <div class="col-lg-4 col-md-6 col-sm-10 mb-4 d-flex justify-content-center">
+                            <div class="card h-100 w-100" style="max-width: 400px;">
+                                <div class="card-body">
+                                    <!-- Header -->
+                                    <div class="mb-3 d-flex align-items-center">
+                                        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png"
+                                             alt="LinkedIn" width="24" height="24" class="me-2" />
+                                        <span class="fw-semibold">LinkedIn</span>
+                                    </div>
+
+                                    <!-- Post Embed -->
+                                    <div class="ratio ratio-1x1">
+                                        @if (!string.IsNullOrEmpty(post.PostUrl) && post.PostUrl.Contains("linkedin.com"))
+                                        {
+                                            <iframe src="@post.PostUrl"
+                                                    width="380" height="450"
+                                                    frameborder="0"
+                                                    loading="lazy"
+                                                    scrolling="no"
+                                                    sandbox="allow-same-origin allow-popups"
+                                                    allowfullscreen
+                                                    aria-label="LinkedIn post from @post.PostedOn.ToString("d MMMM yyyy")"
+                                                    onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+                                            </iframe>
+                                            <div style="display:none;" class="alert alert-warning mt-2">
+                                                <p>
+                                                    Unable to load LinkedIn post.
+                                                    <a href="@post.PostUrl" target="_blank" rel="noopener noreferrer">View on LinkedIn</a>
+                                                </p>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="alert alert-warning">
+                                                <p>
+                                                    Invalid LinkedIn post URL.
+                                                    <a href="@post.PostUrl" target="_blank" rel="noopener noreferrer">View on LinkedIn</a>
+                                                </p>
+                                            </div>
+                                        }
+                                    </div>
+
+                                    <!-- Footer -->
+                                    <p class="mt-2 text-muted text-center">Posted on: @post.PostedOn.ToString("g")</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-muted text-center">No LinkedIn posts available.</p>
+            }
+        </div>
+    </section>
+    <!-- See More Button -->
+    <div class="text-center mt-4">
+        <button class="btn btn-outline-primary" id="see-more-button" onclick="window.location.assign('/LinkedIn/Index');">
+            See More LinkedIn Posts
+        </button>
+    </div>
+
+</div>
+
+
+<!-- About Me Section -->
+<section class="site-section section-services" id="about">
+    <div class="container-fluid">
+        <h2>About Me</h2>
+        <p class="section-subtitle"><span>Exceptional level of service</span></p>
+    </div>
+    <div class="container">
+        <div class="carousel slide" id="services-carousel">
+            <div class="item-controls text-center">
+                <a href="#services-carousel" class="left btn carousel-control" data-slide="prev">
+                    <i class="fa fa-angle-left" aria-hidden="true"></i>
+                </a>
+                <a href="#services-carousel" class="right btn carousel-control" data-slide="next">
+                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                </a>
+            </div>
+            <div class="carousel-indicators nav-tabs text-center">
+                <a data-target="#services-carousel" href="#" data-slide-to="0" class="active">
+                    <div class="col-xs-4 col-sm-fifth">
+                        <div class="service">
+                            <div class="rectangle">
+                                <i class="bi bi-person" aria-hidden="true"></i>
+                            </div>
+                            <p class="hidden-xs">Core Me</p>
+                        </div>
+                    </div>
+                </a>
+                <a data-target="#services-carousel" href="#" data-slide-to="1">
+                    <div class="col-xs-4 col-sm-fifth">
+                        <div class="service">
+                            <div class="rectangle">
+                                <i class="fa fa-flask" aria-hidden="true"></i>
+                            </div>
+                            <p class="hidden-xs">My Expertise</p>
+                        </div>
+                    </div>
+                </a>
+                <a data-target="#services-carousel" href="#" data-slide-to="2">
+                    <div class="col-xs-4 col-sm-fifth">
+                        <div class="service">
+                            <div class="rectangle">
+                                <i class="fa fa-shield" aria-hidden="true"></i>
+                            </div>
+                            <p class="hidden-xs">Achievements</p>
+                        </div>
+                    </div>
+                </a>
+                <a data-target="#services-carousel" href="#" data-slide-to="3">
+                    <div class="col-xs-4 col-sm-fifth">
+                        <div class="service">
+                            <div class="rectangle">
+                                <i class="bi bi-bullseye"></i>
+                            </div>
+                            <p class="hidden-xs">Vision</p>
+                        </div>
+                    </div>
+                </a>
+                <a data-target="#services-carousel" href="#" data-slide-to="4">
+                    <div class="col-xs-4 col-sm-fifth">
+                        <div class="service">
+                            <div class="rectangle">
+                                <i class="fa fa-handshake-o" aria-hidden="true"></i>
+                            </div>
+                            <p class="hidden-xs">My Collaborations</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="carousel-inner">
+                <div id="item1" class="item tab-pane active">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="service-info">
+                                <h3 class="service-title text-align-center">Who am I?</h3>
+                                <p style="text-align: justify">
+                                    I am a trailblazing scientist, visionary innovator, and dynamic industry leader with over ten years of expertise in essential oils, natural product chemistry, and cutting-edge method development. My passion lies at the intersection of science, creativity, and innovation, where I’ve redefined standards in the essential oil and fragrance industries, driving them toward unmatched quality and authenticity.
+                                    As the Chief Scientific Officer at the Aromatic Plant Research Center (APRC), I’ve spearheaded the chemical analysis of more than 300,000 essential oils, unraveling their complexities with precision and insight. My groundbreaking PhD research on adulteration detection has set new benchmarks for integrity in the field, while my authorship of over 200 scientific publications underscores my authority and influence. Leveraging advanced analytical tools like GCMS and LCMS TQ, I’ve pioneered robust methodologies for purity analysis, reverse engineering, and natural product synthesis—empowering industries with transformative solutions rooted in scientific excellence.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <img src="/img/web-design.png" class="img-responsive" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div id="item2" class="item tab-pane">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="service-info">
+                                <h3 class="service-title text-align-center">My Core Areas of Expertise</h3>
+                                <p style="text-align: justify"><b>Essential Oil Research & Adulteration Analysis:</b> I’ve blazed a trail in uncovering and combating adulteration in essential oils, crafting pioneering methods that uphold the highest global quality standards and safeguard product integrity.</p>
+                                <p style="text-align: justify"><b>Perfume Development:</b> Seamlessly blending science with artistry, I excel in decoding legendary fragrances through reverse engineering while crafting innovative, natural perfume blends that redefine olfactory excellence.</p>
+                                <p style="text-align: justify"><b>Advanced Analytical Techniques:</b> With mastery in GCMS and LCMS TQ, I engineer cutting-edge analytical methods that elevate precision and reproducibility, setting a gold standard for natural product analysis.</p>
+                                <p style="text-align: justify"><b>Natural Product Synthesis:</b> I architect sustainable, top-tier natural compounds, delivering versatile, high-quality solutions tailored to a spectrum of applications.</p>
+                                <p style="text-align: justify"><b>Innovation in Software Development:</b> At the forefront of technological advancement, I spearhead the creation of automated adulteration detection software for GCMS, transforming industry quality control with revolutionary efficiency and insight.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <img src="/img/web-development.png" class="img-responsive" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div id="item3" class="item tab-pane">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="service-info">
+                                <h3 class="service-title text-align-center">My Achievements</h3>
+                                <p style="text-align: justify">
+                                    I conducted transformative PhD research centered on essential oil adulteration, delivering actionable insights that have elevated authenticity and integrity throughout the industry.
+                                    With over 200 peer-reviewed articles to my name, I’ve left an indelible mark on the scientific community, establishing groundbreaking standards for quality control that resonate globally.
+                                    I’ve engineered proprietary methods for synthesizing and analyzing natural products, fueling innovation in perfumery and therapeutic applications with unparalleled precision and creativity.
+                                    As a pivotal collaborator, I’ve partnered with global brands, regulators, and fellow scientists, driving forward-thinking initiatives that shape the future of essential oils and natural products on a worldwide stage.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <img src="/img/mobile-development.png" class="img-responsive" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div id="item4" class="item tab-pane">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="service-info">
+                                <h3 class="service-title text-align-center">My Visions</h3>
+                                <p style="text-align: justify">My mission is to fuse rigorous scientific analysis with real-world applications in essential oils, fragrances, and natural products, forging a seamless link between discovery and impact. I am dedicated to empowering businesses and researchers alike with pioneering solutions that elevate product quality, authenticity, and sustainability to new heights. Through the dynamic interplay of science and creativity, I aspire to architect a future where excellence and innovation stand as the cornerstones of the industry.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <img src="/img/seo-optimization.png" class="img-responsive" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div id="item5" class="item tab-pane">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="service-info">
+                                <h3 class="service-title text-align-center">My Collaborators</h3>
+                                <p style="text-align: justify">As a pivotal figure in the essential oil and natural products arena, I have cultivated impactful collaborations with global brands, regulatory bodies, and leading scientists, driving transformative advancements that resonate across the industry. My work as Chief Scientific Officer at the Aromatic Plant Research Center (APRC) has positioned me at the heart of these partnerships, where I’ve leveraged my expertise in adulteration detection, advanced analytical techniques, and natural product synthesis to shape groundbreaking initiatives. By collaborating with international stakeholders, I’ve helped set new benchmarks for quality and authenticity, influencing regulatory frameworks and industry practices alike. These alliances have not only amplified the reach of my 200+ peer-reviewed publications but also fueled the development of innovative tools—like automated adulteration detection software for GCMS—empowering brands and researchers to uphold excellence. Through these dynamic partnerships, I continue to steer the future of essential oils and fragrances toward a horizon defined by sustainability, integrity, and unparalleled quality.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <img src="/img/social-media.png" class="img-responsive" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- History Section -->
+<section class="site-section section-history" id="history">
+    <div class="container">
+        <div class="text-center section-diff-title">
+            <h2>A Look Back At My History</h2>
+            <p>This is my Education and Experience</p>
+        </div>
+        <ul class="timeline">
+            <li class="timeline-start">
+                <div class="rectangle"><span>2004</span></div>
+            </li>
+            <li>
+                <div class="rectangle timeline-rectangle"></div>
+                <div class="timeline-panel">
+                    <div class="timeline-heading">
+                        <div class="timeline-date">
+                            <p>21 Sep</p>
+                        </div>
+                        <div class="timeline-position">
+                            <p>Kathmandu University</p>
+                        </div>
+                    </div>
+                    <div class="timeline-body">
+                        <div class="timeline-body-thumb">
+                            <img src="/img/timeline-img.jpg" class="img-res" alt="">
+                        </div>
+                        <p style="text-align: justify">I served as a Lecturer at Kathmandu University in the Department of Chemistry, where I teach and mentor students, sharing my knowledge and passion for chemistry, especially in natural product research.</p>
+                    </div>
+                </div>
+            </li>
+            <li class="timeline-start">
+                <div class="rectangle"><span>2008</span></div>
+            </li>
+            <li class="timeline-inverted">
+                <div class="rectangle timeline-rectangle"></div>
+                <div class="timeline-panel">
+                    <div class="timeline-heading">
+                        <div class="timeline-position">
+                            <p>University of Alabama</p>
+                        </div>
+                        <div class="timeline-date">
+                            <p>5 Jan</p>
+                        </div>
+                    </div>
+                    <div class="timeline-body">
+                        <div class="timeline-body-thumb">
+                            <img src="/img/download.png" class="img-res" alt="">
+                        </div>
+                        <p style="text-align: justify">I served as a PhD student and gained four years of experience as a Teaching Assistant, further honing both my teaching skills and scientific expertise.</p>
+                    </div>
+                </div>
+            </li>
+            <li class="timeline-start">
+                <div class="rectangle"><span>2013</span></div>
+            </li>
+            <li>
+                <div class="rectangle timeline-rectangle"></div>
+                <div class="timeline-panel">
+                    <div class="timeline-heading">
+                        <div class="timeline-date">
+                            <p>25 Aug</p>
+                        </div>
+                        <div class="timeline-position">
+                            <p>Alchemy Aromatics</p>
+                        </div>
+                    </div>
+                    <div class="timeline-body">
+                        <div class="timeline-body-thumb">
+                            <img src="/img/download1.jpg" class="img-res" alt=""/>
+                        </div>
+                        <p style="text-align: justify">As a Senior Research Scientist at Alchemy Aromatics for four years, I specialized in essential oil analysis, developing advanced methods for purity testing and adulteration detection to uphold industry standards.</p>
+                    </div>
+                </div>
+            </li>
+            <li class="timeline-start">
+                <div class="rectangle"><span>2017</span></div>
+            </li>
+            <li class="timeline-inverted">
+                <div class="rectangle timeline-rectangle"></div>
+                <div class="timeline-panel">
+                    <div class="timeline-heading">
+                        <div class="timeline-position">
+                            <p>Aromatic Plant Research Center</p>
+                        </div>
+                        <div class="timeline-date">
+                            <p>5 Jan</p>
+                        </div>
+                    </div>
+                    <div class="timeline-body">
+                        <div class="timeline-body-thumb">
+                            <img src="/img/aprc.jpg" class="img-res" alt="">
+                        </div>
+                        <p style="text-align: justify">I am serving as the Chief Scientific Officer and founder of the Aromatic Plant Research Center, leading groundbreaking research in essential oil analysis, adulteration detection, and natural product chemistry to set new industry standards.</p>
+                    </div>
+                </div>
+            </li>
+            <li class="timeline-end">
+                <div class="rectangle"><span>More</span></div>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- Recent Works Section -->
+<section class="site-section section-works" id="works">
+    <div class="container">
+        <h2>RECENT WORKS</h2>
+        <p class="section-subtitle"><span>OUR CLIENTS LOVE US! READ WHAT THEY HAVE TO SAY</span></p>
+        <div class="portfolio">
+            <ul class="portfolio-sorting list-inline">
+                <li><a href="#" class="active" data-group="all">all</a></li>
+                <li><a href="#" data-group="webdesign">Field Trips</a></li>
+                <li><a href="#" data-group="webdev">Presentations</a></li>
+                <li><a href="#" data-group="mobileapps">Community</a></li>
+            </ul>
+            <div id="grid">
+                <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdesign"]'>
+                    <div class="portfolio-item">
+                        <div class="portfolio-item-thumb">
+                            <img src="/img/10.jpg" alt="" class="img-res">
+                            <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem1">
+                                <i class="bi bi-plus"></i>
+                            </a>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Chemistry</h3>
+                            <p>Work</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdev"]'>
+                    <div class="portfolio-item">
+                        <div class="portfolio-item-thumb">
+                            <img src="/img/28.jpg" alt="" class="img-res">
+                            <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem1">
+                                <i class="bi bi-plus"></i>
+                            </a>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Chemistry</h3>
+                            <p>Work</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["mobileapps"]'>
+                    <div class="portfolio-item">
+                        <div class="portfolio-item-thumb">
+                            <img src="/img/24.jpg" alt="" class="img-res">
+                            <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem1">
+                                <i class="bi bi-plus"></i>
+                            </a>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Chemistry</h3>
+                            <p>Work</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdesign"]'>
+                    <div class="portfolio-item">
+                        <div class="portfolio-item-thumb">
+                            <img src="/img/21.jpg" alt="" class="img-res">
+                            <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem1">
+                                <i class="bi bi-plus"></i>
+                            </a>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Chemistry</h3>
+                            <p>Work</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdev"]'>
+                    <div class="portfolio-item">
+                        <div class="portfolio-item-thumb">
+                            <img src="/img/27.jpg" alt="" class="img-res">
+                            <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem1">
+                                <i class="bi bi-plus"></i>
+                            </a>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Chemistry</h3>
+                            <p>Work</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["mobileapps"]'>
+                    <div class="portfolio-item">
+                        <div class="portfolio-item-thumb">
+                            <img src="/img/30.jpg" alt="" class="img-res">
+                            <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem1">
+                                <i class="bi bi-plus"></i>
+                            </a>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Chemistry</h3>
+                            <p>Work</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdev"]'>
+                    <div class="portfolio-item">
+                        <div class="portfolio-item-thumb">
+                            <img src="/img/22.jpg" alt="" class="img-res">
+                            <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem1">
+                                <i class="bi bi-plus"></i>
+                            </a>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Chemistry</h3>
+                            <p>Work</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdesign"]'>
+                    <div class="portfolio-item">
+                        <div class="portfolio-item-thumb">
+                            <img src="/img/4.jpg" alt="" class="img-res">
+                            <a href="#" class="rectangle" data-toggle="modal" data-target="#portfolioItem1">
+                                <i class="bi bi-plus"></i>
+                            </a>
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Chemistry</h3>
+                            <p>Work</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Me Section -->
+<section class="section-background section-me background-overlay text-center">
+    <div class="container page-scroll">
+        <h2>I'd love your feedback!</h2>
+        <a href="#contact" class="btn">GET IN TOUCH</a>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="site-section section-contact" id="contact">
+    <div class="container">
+        <h2>CONTACT ME</h2>
+        <p class="section-subtitle"><span>Get in touch or say hello!</span></p>
+        <div class="row text-center">
+            <div class="col-2 md-margin-b-30">
+                <div class="contact-info">
+                    <h4>Location</h4>
+                    <address>
+                        <a href="https://maps.google.com/?q=Lehi, UT 84043" target="_blank" rel="noopener noreferrer">
+                            Lehi, UT 84043
+                        </a>
+                    </address>
+                </div>
+            </div>
+            <div class="col-3 md-margin-b-30">
+                <div class="contact-info">
+                    <h4>Phone</h4>
+                    <p>
+                        <a href="tel:+12566526062">+1 (256) 652-6062</a>
+                    </p>
+                </div>
+            </div>
+            <div class="col-4 md-margin-b-30">
+                <div class="contact-info">
+                    <h4>Email</h4>
+                    <p>
+                        <a href="mailto:psatyal@aromaticplant.org">psatyal@aromaticplant.org</a>
+                    </p>
+                </div>
+            </div>
+            <div class="col-3 md-margin-b-30">
+                <div class="contact-info">
+                    <h4>Website</h4>
+                    <p>
+                        <a href="https://prabodhsatyal.com" target="_blank" rel="noopener noreferrer">
+                            prabodhsatyal.com
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Social Networks Section -->
+<section class="section-networks blue-bg">
+    <div class="container">
+        <a href="https://www.facebook.com/prabodhsatyal" class="rectangle">
+            <i class="fa fa-facebook" style="color:deepskyblue"></i>
+        </a>
+        <a href="https://scholar.google.com/citations?user=oTFj-rgAAAAJ&hl=en&oi=ao" class="rectangle">
+            <i class="fa fa-google" style="color:orangered"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/prabodh-satyal-phd-in-eo-dr-s-a5a9bb4/" class="rectangle">
+            <i class="bi bi-linkedin" style="color:blue"></i>
+        </a>
+        <a href="#" class="rectangle">
+            <i class="fa fa-youtube-play" style="color:red"></i>
+        </a>
+        <a href="mailto:psatyal@aromaticplant.org" class="rectangle">
+            <i class="fa fa-envelope" style="color:greenyellow"></i>
+        </a>
+        <a href="#" class="rectangle">
+            <i class="bi bi-tiktok" style="color:plum"></i>
+        </a>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://player.vimeo.com/api/player.js"></script>
+    <script src="https://embed.tawk.to/67e277a986e809190d82f7ee/1in6a6rpn" charset="UTF-8" crossorigin="*"></script>
+    <script>
+        $(document).ready(function () {
+            // Initialize carousel
+            $('#services-carousel').carousel();
+            // Initialize portfolio shuffle
+            $('#grid').shuffle({
+                itemSelector: '.col-md-3',
+                speed: 250
+            });
+            // Initialize progress bars
+            $('.progress-bar').each(function () {
+                var $bar = $(this);
+                $bar.css('width', $bar.data('transitiongoal') + '%');
+            });
+        });
+    </script>
+}

@@ -1,0 +1,83 @@
+@media (max-width: 768px) {
+    .row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .col-md-3, .col-xs-3 {
+        width: 100%; /* Ensures full-width on small screens */
+        margin-bottom: 15px; /* Adds spacing between sections */
+        text-align: center; /* Keeps text alignment consistent */
+    }
+}
+.social-post-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    background-color: #ffffff;
+    transition: transform 0.2s ease-in-out;
+}
+
+    .social-post-card:hover {
+        transform: translateY(-5px);
+    }
+
+.social-post-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+    .social-post-header img {
+        max-width: 36px;
+        max-height: 36px;
+    }
+
+    .social-post-header .author-name {
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+.social-post-frame {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: none;
+    overflow: hidden;
+}
+
+.social-post-footer {
+    margin-top: auto;
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+/* Responsive spacing */
+@media (max-width: 576px) {
+    .social-post-card {
+        margin-bottom: 1rem;
+    }
+
+    .social-post-header img {
+        max-width: 28px;
+        max-height: 28px;
+    }
+
+    .social-post-header .author-name {
+        font-size: 0.9rem;
+    }
+}
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Adjust spacing between radio and label */
+}
+
+   
+   
+

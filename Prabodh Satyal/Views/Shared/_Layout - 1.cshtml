@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Configuration -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <title>Dr. S PhD | Researcher & Innovator</title>
+    <meta name="description" content="Portfolio of Dr. S PhD – Researcher, Scientist, and Academic Professional." />
+    <meta name="author" content="Dr. S PhD" />
+    <meta name="keywords" content="PhD, Research, Academic Portfolio, Scientist" />
+
+    <!-- Mobile & Theme -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#111827" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon-32x32.png" type="image/png" />
+
+    <!-- CSS Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to right, rgba(0, 0, 255, 0.8), rgba(0, 0, 255, 0.2));
+            color: #111827;
+            margin: 0;
+        }
+
+        .navbar {
+            background-color: rgba(0, 75, 145, 0.75);
+
+            
+        }
+
+        .navbar-brand, .nav-link {
+            color: #ffffff !important;
+            font-weight: 600;
+        }
+
+            .navbar-brand:hover, .nav-link:hover {
+                color: #38bdf8 !important;
+                
+            }
+
+        footer {
+            background-color: #f3f4f6;
+        }
+
+            footer a {
+                color: #374151;
+                text-decoration: none;
+                margin: 0 10px;
+            }
+
+                footer a:hover {
+                    text-decoration: underline;
+                }
+
+        .section {
+            padding: 4rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="masthead" class="site-header">>
+        <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+            <div class="container">
+                <div class="page-scroll site-logo">
+                    <a class="navbar-brand" href="/Home">Dr. S PhD</a>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mt-5 pt-5">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 mt-5 border-top">
+        <section class="site-section section-contact" id="contact">
+            <div>
+                <h2>CONTACT ME</h2>
+                <p class="section-subtitle"><span>Get in touch or say hello!</span></p>
+                <div class="row text-center">
+                    <div class="col-lg-3 md-margin-b-30">
+                        <div class="contact-info">
+                            <h4>Location</h4>
+                            <address>
+                                <a href="https://maps.google.com/?q=Lehi, UT 84043" target="_blank" rel="noopener noreferrer">
+                                    Lehi, UT 84043
+                                </a>
+                            </address>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 md-margin-b-30">
+                        <div class="contact-info">
+                            <h4>Phone</h4>
+                            <p>
+                                <a href="tel:+12566526062">+1 (256) 652-6062</a>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 md-margin-b-30">
+                        <div class="contact-info">
+                            <h4>Email</h4>
+                            <p>
+                                <a href="mailto:psatyal@aromaticplant.org">psatyal@aromaticplant.org</a>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 md-margin-b-30">
+                        <div class="contact-info">
+                            <h4>Website</h4>
+                            <p>
+                                <a href="https://prabodhsatyal.com" target="_blank" rel="noopener noreferrer">
+                                    prabodhsatyal.com
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Networks Section -->
+        <section class="section-networks blue-bg">
+            <div class="container">
+                <a href="https://www.facebook.com/prabodhsatyal" class="rectangle">
+                    <i class="fa fa-facebook" style="color:deepskyblue"></i>
+                </a>
+                <a href="https://scholar.google.com/citations?user=oTFj-rgAAAAJ&hl=en&oi=ao" class="rectangle">
+                    <i class="fa fa-google" style="color:orangered"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/prabodh-satyal-phd-in-eo-dr-s-a5a9bb4/" class="rectangle">
+                    <i class="bi bi-linkedin" style="color:blue"></i>
+                </a>
+                <a href="#" class="rectangle">
+                    <i class="fa fa-youtube-play" style="color:red"></i>
+                </a>
+                <a href="mailto:psatyal@aromaticplant.org" class="rectangle">
+                    <i class="fa fa-envelope" style="color:greenyellow"></i>
+                </a>
+                <a href="#" class="rectangle">
+                    <i class="bi bi-tiktok" style="color:plum"></i>
+                </a>
+            </div>
+        </section>
+        <div class="container">
+            <nav>
+                <a href="/Home">Home</a>
+                <a href="/Home">Services</a>
+                <a href="/Home">About</a>
+                <a href="/Home">History</a>
+                <a href="/Home">Works</a>
+                <a href="contact">Contact</a>
+            </nav>
+            <p class="mt-3 text-muted small">&copy; 2025 Dr. Prabodh Satyal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
