@@ -122,6 +122,17 @@ html, body {
         border: none;
     }
 
+        /* Remove Bootstrap focus ring + browser outline when clicking */
+        .btn:focus,
+        .btn:focus:active,
+        .btn:active:focus,
+        .btn:focus-visible {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+
+
     .btn-inverted {
         color: #ffffff;
         background-color: transparent;
@@ -186,7 +197,7 @@ html, body {
         width: 250px;
         height: 250px;
         /*    background-color: #196fc2;*/
-        background-color: floralwhite;
+        background-color: lightblue;
         border: 0;
         transform: translate(-50%, -50%) rotate(45deg);
         -webkit-transform: translate(-50%, -50%) rotate(45deg);
@@ -355,7 +366,13 @@ html, body {
         height: 55px;
     }
 
+    @media (max-width:991px){
 
+
+        .site-logo{
+            height:60px!important;
+        }
+    }
 
     /* Sticky Header Behavior */
     .sticky-header {
@@ -372,7 +389,7 @@ html, body {
         align-items: center; /* Vertically centers content */
         position: relative;
         padding: 0 1px;
-        height: 59px; /* Aligned with .site-header height */
+        height: 53px; /* Aligned with .site-header height */
         background-color: #004b91;
         z-index: 2;
         box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
@@ -746,13 +763,50 @@ html, body {
         }
 
         60% {
-            transform: scale(1.05); /* This is the part causing the jiggle */
+            transform: scale(1.1); /* This is the part causing the jiggle */
         }
 
         100% {
             transform: scale(1.0);
         }
     }
+
+
+@keyframes ringBell {
+    0%, 100% {
+        transform: rotate(0deg);
+        filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.5));
+    }
+
+    15% {
+        transform: rotate(15deg);
+        filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+    }
+
+    30% {
+        transform: rotate(-12deg);
+    }
+
+    45% {
+        transform: rotate(8deg);
+    }
+
+    60% {
+        transform: rotate(-5deg);
+    }
+
+    75% {
+        transform: rotate(3deg);
+    }
+}
+
+.bell-animate {
+    animation: ringBell 2s ease-in-out infinite;
+    transform-origin: top center;
+    color: #ffc107; /* Bootstrap warning gold */
+    display: inline-block;
+    vertical-align: middle;
+}
 
 
     /* SITEMAIN
@@ -907,14 +961,16 @@ html, body {
 
         .main-service h3 {
             margin: 0;
-            font-size: 16px;
+            font-size: 17px;
             text-transform: uppercase;
             font-weight: 700;
+            color:teal;
         }
 
         .main-service p {
             margin: 25px 0 0;
-            font-size: 12px;
+            font-size: 13px;
+            color:darkslategray;
         }
 
     @media only screen and (max-width: 1199px) {
@@ -1394,9 +1450,9 @@ html, body {
     }
 
         .section-services .nav-tabs .col-sm-fifth {
-            height: 160px;
+            height: 170px;
             background: #ffffff;
-            border-bottom: 3px solid #196fc2;
+            border-bottom: 2.5px solid #2980b9; 
         }
 
     .section-services .carousel-inner {
@@ -1514,7 +1570,7 @@ html, body {
 
     .carousel-indicators .active .col-sm-fifth,
     .carousel-indicators a:hover .col-sm-fifth {
-        background-color: #196fc2;
+        background-color: none;
     }
 
     .carousel-indicators .active .service p,
@@ -1526,14 +1582,14 @@ html, body {
     .carousel-indicators .active .service .rectangle,
     .carousel-indicators a:hover .service .rectangle {
         background-color: #ffffff;
-        height: 80px;
-        width: 80px;
+        height: 70px;
+        width: 70px;
         margin-bottom: 0;
     }
 
         .carousel-indicators .active .service .rectangle i,
         .carousel-indicators a:hover .service .rectangle i {
-            font-size: 32px;
+            font-size: 31px;
         }
 
     .carousel-indicators .active .service .rectangle {
